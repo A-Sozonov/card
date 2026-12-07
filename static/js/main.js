@@ -1,9 +1,10 @@
+/* Визитка · базовый интерактив (работает на обеих страницах) */
 'use strict';
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
-/* ---- 1. Fallback изображений ---- */
+/* 1. Fallback изображений */
 $$('img[data-fallback]').forEach(img => {
   const swap = () => {
     if (img.dataset.fbDone) return;
@@ -14,7 +15,7 @@ $$('img[data-fallback]').forEach(img => {
   if (img.complete && img.naturalWidth === 0) swap();
 });
 
-/* ---- 2. Часы в шапке ---- */
+/* 2. Часы в шапке */
 (function clock() {
   const el = document.getElementById('clock');
   if (!el) return;
@@ -28,7 +29,7 @@ $$('img[data-fallback]').forEach(img => {
   setInterval(tick, 30000);
 })();
 
-/* ---- 3. Эффект «расшифровки» имени ---- */
+/* 3. «Расшифровка» имени */
 (function scramble() {
   const CHARS = 'АБВГДЕЗИКЛМНОПРСТУФХЦЧШЫЭЯ#01*';
   const run = (el, delay) => {
@@ -54,7 +55,7 @@ $$('img[data-fallback]').forEach(img => {
   });
 })();
 
-/* ---- 4. Авто-подгонка кегля: имя никогда не обрезается ---- */
+/* 4. Авто-подгонка кегля имени */
 function fitName() {
   const stack = document.querySelector('.name-stack');
   if (!stack) return;
@@ -78,7 +79,7 @@ function fitName() {
   });
 })();
 
-/* ---- 5. Появление блоков при прокрутке ---- */
+/* 5. Появление блоков */
 (function reveal() {
   const els = $$('.io');
   if (REDUCED || !('IntersectionObserver' in window)) {
@@ -91,14 +92,14 @@ function fitName() {
   els.forEach(el => io.observe(el));
 })();
 
-/* ---- 6. Подсветка активного пункта меню ---- */
+/* 6. Активный пункт меню */
 (function navSpy() {
   if (!('IntersectionObserver' in window)) return;
   const links = $$('.site-nav a');
   const spy = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     links.forEach(a => {
-      const active = a.getAttribute('href') === '#' + e.target.id;
+      const active = a.getAttribute('href').endsWith('#' + e.target.id);
       a.classList.toggle('active', active);
       if (active) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
@@ -110,7 +111,7 @@ function fitName() {
   });
 })();
 
-/* ---- 7. Копирование почты + актуальный год ---- */
+/* 7. Копирование почты + год */
 $$('[data-copy]').forEach(row => {
   row.addEventListener('click', async e => {
     e.preventDefault();
@@ -135,7 +136,7 @@ $$('[data-copy]').forEach(row => {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-/* ---- 8. Прогресс программы: курс считается от даты поступления ---- */
+/* 8. Прогресс программы */
 (function studyProgress() {
   const prog = document.querySelector('.prog');
   const cap = document.getElementById('progCap');
@@ -145,11 +146,9 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   if (!start || !years) return;
 
   const now = new Date();
-  const raw = now.getFullYear() - start + (now.getMonth() >= 8 ? 1 : 0); // учебный год с сентября
+  const raw = now.getFullYear() - start + (now.getMonth() >= 8 ? 1 : 0);
   const course = Math.max(1, Math.min(years + 1, raw));
-  const segs = [...prog.querySelectorAll('.prog-seg')];
-
-  segs.forEach((seg, i) => {
+  [...prog.querySelectorAll('.prog-seg')].forEach((seg, i) => {
     seg.classList.toggle('is-done', i < course - 1 || course > years);
     seg.classList.toggle('is-current', i === course - 1 && course <= years);
   });

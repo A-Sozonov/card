@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- ===== ТИТУЛ ===== -->
+<section class="opener" id="top">
+  <span class="mark m1 d-none d-md-block">+</span><span class="mark m2 d-none d-md-block">+</span>
+  <span class="mark m3 d-none d-md-block">+</span><span class="mark m4 d-none d-md-block">+</span>
+  <div class="container">
+    <div class="row g-5 align-items-end">
+      <div class="col-lg-7">
+        <p class="mono mb-3" style="color:var(--gray)">Домашняя страница-визитка · студент · программист</p>
+        {% if magic_on %}
+          <p class="mb-3"><span class="magic-flag">✦ магия активна · {{ magic_user.provider_title }}</span></p>
+        {% endif %}
+        <h1 class="name-stack io">
+          <span class="mask" style="--d:.05s"><span class="name-line" data-scramble>Созонов</span></span>
+          <span class="mask" style="--d:.15s"><span class="name-line" data-scramble>Александр</span></span>
+          <span class="mask" style="--d:.25s"><span class="name-line" data-scramble>Сергеевич</span></span>
+        </h1>
+        <div class="meta-grid">
+          <div><div class="k mono-xs">Город</div><div class="v">Санкт-Петербург</div></div>
+          <div><div class="k mono-xs">Курс</div><div class="v">2-й, очно</div></div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <figure class="portrait mb-0">
+          <div class="ph kb">
+            <img class="bw" src="{{ url_for('static', filename='assets/photo.jpg') }}"
+                 data-fallback="https://picsum.photos/seed/student-portrait-bw/720/960"
+                 width="720" height="960" alt="Портрет — Созонов Александр">
+          </div>
+          <figcaption class="mono d-flex justify-content-between" style="color:var(--gray)">
+            <span>Фото / 3:4</span><span>ч/б</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЕГУЩАЯ СТРОКА ===== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Студент&ensp;✦&ensp;Будущий программист&ensp;✦&ensp;Математический анализ&ensp;✦&ensp;Веб-разработка&ensp;✦&ensp;Flask&ensp;✦&ensp;Bootstrap 5&ensp;✦&ensp;Системное программирование&ensp;✦&ensp;</span>
+    <span>Студент&ensp;✦&ensp;Будущий программист&ensp;✦&ensp;Математический анализ&ensp;✦&ensp;Веб-разработка&ensp;✦&ensp;Flask&ensp;✦&ensp;Bootstrap 5&ensp;✦&ensp;Системное программирование&ensp;✦&ensp;</span>
+  </div>
+</div>
+
+<!-- ===== 01 · ОБО МНЕ И УЧЁБА ===== -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head io">
+      <div><div class="mono" style="color:var(--gray)">01 / Досье</div><h2>Обо мне и учёба</h2></div>
+      <div class="hint mono-xs d-none d-md-block">Биография, факты и место учёбы</div>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="sticky-col io">
+          <ul class="facts ps-0 mb-4">
+            <li><span class="k">Специальность</span><span class="v">Программная инженерия</span></li>
+            <li><span class="k">Языки</span><span class="v">C, Kotlin, Python</span></li>
+            <li><span class="k">Инструменты</span><span class="v">Git · Linux · Flask · Bootstrap</span></li>
+          </ul>
+          <a class="btn-ink" href="#contacts">Связаться со мной <span class="ar">→</span></a>
+
+          <!-- ссылка на скрытую страницу -->
+          <div class="magic-card mt-4">
+            <div class="mono-xs mb-2" style="color:var(--gray)">Скрытая страница · /magic</div>
+            {% if magic_on %}
+              <p class="mb-3">Доступ открыт: {{ magic_user.name }}. Имя и заголовки уже переливаются — конфетти можно запустить снова.</p>
+              <a class="btn-ink btn-magic" href="{{ url_for('magic') }}">✦ Магия включена <span class="ar">→</span></a>
+            {% else %}
+              <p class="mb-3">Войдите через Яндекс.</p>
+              <a class="btn-ink btn-magic" href="{{ url_for('magic') }}">✦ Открыть /magic <span class="ar">→</span></a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="bio io" style="--d:.1s">
+          <p>Я студент математико-механического факультета СПбГУ, направление «Программная инженерия».</p>
+          <p>Пишу на C, Kotlin и Python учебные и собственные проекты, от консольных утилит до небольших приложений. Эта страница работает на Flask: шаблоны Jinja2, Bootstrap 5 и немного канваса.</p>
+        </div>
+
+        <div class="sub-head io">
+          <span class="mono">Место учёбы</span>
+          <span class="rule"></span>
+          <span class="mono-xs" style="color:var(--gray)">09.03.04</span>
+        </div>
+
+        <div class="edu-card io" style="--d:.08s">
+          <div class="mono mb-2" style="color:var(--gray)">Основное место учёбы</div>
+          <h3>Санкт-Петербургский государственный университет</h3>
+          <p class="mb-4" style="max-width:52ch">Математико-механический факультет.</p>
+
+          <div class="edu-row"><span class="k">Направление</span><span>09.03.04 «Программная инженерия»</span></div>
+          <div class="edu-row"><span class="k">Годы обучения</span><span>2025 — 2029</span></div>
+          <div class="edu-row"><span class="k">Форма</span><span>Очная, бюджет</span></div>
+          <div class="edu-row"><span class="k">Ключевые курсы</span><span>Математический анализ · Алгоритмы · Системное программирование</span></div>
+
+          <div class="prog-wrap">
+            <div class="prog" data-start="2025" data-years="4" role="img"
+                 aria-label="Прогресс программы: 2 курс из 4">
+              <span class="prog-seg is-done"><i>1</i></span>
+              <span class="prog-seg is-current"><i>2</i></span>
+              <span class="prog-seg"><i>3</i></span>
+              <span class="prog-seg"><i>4</i></span>
+            </div>
+            <p class="mono-xs prog-cap mb-0" id="progCap">2 / 4 курс · 2026/27 учебный год</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 · КОНТАКТЫ ===== -->
+<section id="contacts" class="section-dark">
+  <div class="container">
+    <div class="sec-head io">
+      <div><div class="mono" style="color:rgba(244,244,242,.6)">02 / Связь</div><h2>Контакты</h2></div>
+      <div class="hint mono-xs d-none d-md-block">Нажмите на строку с почтой, чтобы скопировать</div>
+    </div>
+    <div class="io">
+      <a class="contact-row" href="mailto:Alexander.Szn@yandex.ru" data-copy="Alexander.Szn@yandex.ru">
+        <span><span class="lbl d-block mb-1">Email · копировать по клику</span></span>
+        <span class="val" aria-live="polite">Alexander.Szn@yandex.ru</span>
+      </a>
+      <a class="contact-row" href="https://t.me/Yontaine" target="_blank" rel="noopener">
+        <span class="lbl">Telegram</span>
+        <span class="val">@Yontaine ↗</span>
+      </a>
+      <a class="contact-row" href="https://github.com/A-Sozonov" target="_blank" rel="noopener">
+        <span><span class="lbl d-block mb-1">GitHub</span><span class="badge-dot">Основной профиль</span></span>
+        <span class="val">github.com/A-Sozonov ↗</span>
+      </a>
+      <a class="contact-row" href="{{ url_for('magic') }}">
+        <span><span class="lbl d-block mb-1">Скрытая страница</span><span class="badge-dot">{% if magic_on %}Доступ открыт{% else %}Нужен вход{% endif %}</span></span>
+        <span class="val">/magic ✦</span>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

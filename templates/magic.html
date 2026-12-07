@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Магия — Созонов Александр{% endblock %}
+{% block description %}Скрытая страница: вход через Яндекс.{% endblock %}
+
+{% block content %}
+<section class="magic-page" id="top">
+  <div class="container">
+    <div class="sec-head io">
+      <div><div class="mono" style="color:var(--gray)">03 / Доступ</div><h2 class="magic-title">Магия</h2></div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}" role="status">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="auth-card mx-auto io">
+      {% if magic_user %}
+        <div class="d-flex align-items-center gap-3">
+          {% if magic_user.avatar %}
+            <img class="avatar" src="{{ magic_user.avatar }}" alt="" width="88" height="88" referrerpolicy="no-referrer">
+          {% else %}
+            <div class="avatar avatar-fallback" aria-hidden="true">{{ magic_user.name[:1]|upper }}</div>
+          {% endif %}
+          <div>
+            <div class="mono-xs mb-1" style="color:var(--gray)">Доступ открыт · {{ magic_user.provider_title }}</div>
+            <div class="auth-name">{{ magic_user.name }}</div>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2 mt-4">
+          <a class="btn-ink" href="{{ url_for('index') }}">На главную <span class="ar">→</span></a>
+          {% if magic_user.url %}
+            <a class="btn-ink btn-ghost" href="{{ magic_user.url }}" target="_blank" rel="noopener">Профиль <span class="ar">↗</span></a>
+          {% endif %}
+          <form method="post" action="{{ url_for('logout') }}">
+            <button class="btn-ink btn-ghost w-100" type="submit">Выйти</button>
+          </form>
+        </div>
+      {% else %}
+        <div class="mono-xs mb-3" style="color:var(--gray)">Авторизация</div>
+        <div class="d-grid gap-2">
+          {% for p in providers %}
+            {% if p.ready %}
+              <a class="btn-ink" href="{{ url_for('auth_start', provider=p.key) }}">Войти через {{ p.title }} <span class="ar">↗</span></a>
+            {% else %}
+              <button class="btn-ink is-off" type="button" disabled
+                      title="Задайте переменные окружения провайдера в .env">{{ p.title }} — не настроен</button>
+            {% endif %}
+          {% endfor %}
+          {% if demo_login %}
+            <form method="post" action="{{ url_for('auth_demo') }}">
+              <button class="btn-ink btn-ghost w-100" type="submit">Демо-вход</button>
+            </form>
+          {% endif %}
+        </div>
+        {% if not (providers | selectattr('ready') | list) %}
+          <p class="note mb-0">Ключи провайдеров не заданы: заполните <code>.env</code> и перезапустите приложение.</p>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block footer_link %}<a class="mono-xs" href="{{ url_for('index') }}">На главную ←</a>{% endblock %}
