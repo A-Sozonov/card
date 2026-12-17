@@ -30,7 +30,11 @@ def is_configured(provider: str) -> bool:
         return bool(_env("YANDEX_CLIENT_ID") and _env("YANDEX_CLIENT_SECRET"))
     return False
 
-
+def _proxies() -> dict | None:
+    if os.getenv("PYTHONANYWHERE_DOMAIN"):
+        proxy = os.getenv("PA_PROXY", "http://proxy.server:3128")
+        return {"http": proxy, "https": proxy}
+    return None
 
 def _parse(response: requests.Response) -> dict:
     try:
@@ -45,8 +49,11 @@ def _parse(response: requests.Response) -> dict:
 
 def _post(url: str, data: dict) -> dict:
     try:
-        response = requests.post(url, data=data, timeout=TIMEOUT,
-                                 headers={"Accept": "application/json"})
+        response = requests.post(
+            url, data=data, timeout=TIMEOUT,
+            headers={"Accept": "application/json"},
+            proxies=_proxies(),
+        )
     except requests.RequestException as exc:
         raise OAuthError("Провайдер не ответил. Проверьте сеть и попробуйте ещё раз.") from exc
     return _parse(response)
@@ -54,7 +61,10 @@ def _post(url: str, data: dict) -> dict:
 
 def _get(url: str, params: dict, headers: dict) -> dict:
     try:
-        response = requests.get(url, params=params, headers=headers, timeout=TIMEOUT)
+        response = requests.get(
+            url, params=params, headers=headers, timeout=TIMEOUT,
+            proxies=_proxies(),
+        )
     except requests.RequestException as exc:
         raise OAuthError("Провайдер не ответил. Проверьте сеть и попробуйте ещё раз.") from exc
     return _parse(response)
